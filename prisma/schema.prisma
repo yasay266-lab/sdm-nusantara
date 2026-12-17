@@ -1,0 +1,332 @@
+// Skema SDM Nusantara (PostgreSQL). Status disimpan sebagai String (nilai
+// yang sah didefinisikan di lib/constants.ts) dan data JSON sebagai String.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  nama               String
+  email              String    @unique
+  passwordHash       String
+  role               String    @default("PESERTA") // PESERTA | PENYELENGGARA | ADMIN
+  telepon            String?
+  provinsiId         Int?
+  provinsi           Provinsi? @relation(fields: [provinsiId], references: [id])
+  instansi           String?
+  jabatan            String?
+  minat              String    @default("[]") // JSON: slug kategori
+  notifEmail         Boolean   @default(true)
+  notifWa            Boolean   @default(true)
+  jamTenangMulai     Int?      // jam 0-23
+  jamTenangSelesai   Int?
+  createdAt          DateTime  @default(now())
+  penyelenggara      Penyelenggara?
+  pendaftaran        Pendaftaran[]
+  ulasan             Ulasan[]
+  favorit            Favorit[]
+  notifikasi         Notifikasi[]
+  laporan            Laporan[]
+  daftarTunggu       DaftarTunggu[]
+  checkInDilakukan   Tiket[]   @relation("PetugasCheckIn")
+}
+
+model Penyelenggara {
+  id               String   @id @default(cuid())
+  ownerId          String   @unique
+  owner            User     @relation(fields: [ownerId], references: [id])
+  nama             String
+  slug             String   @unique
+  jenis            String   // LEMBAGA_PELATIHAN | KORPORAT | ASOSIASI | INSTANSI_PEMERINTAH | KAMPUS | KOMUNITAS
+  deskripsi        String   @default("")
+  kota             String   @default("")
+  provinsiId       Int?
+  provinsi         Provinsi? @relation(fields: [provinsiId], references: [id])
+  nib              String?
+  dokumen          String   @default("[]") // JSON: daftar dokumen pendukung
+  statusVerifikasi String   @default("MENUNGGU") // MENUNGGU | TERVERIFIKASI | DITOLAK
+  alasanPenolakan  String?
+  tier             String   @default("GRATIS") // GRATIS | PRO | ENTERPRISE
+  bank             String?  // untuk mode pembayaran transfer manual
+  noRekening       String?
+  atasNama         String?
+  saldoTertahan    Int      @default(0)
+  saldoTersedia    Int      @default(0)
+  createdAt        DateTime @default(now())
+  acara            Acara[]
+  pencairan        Pencairan[]
+}
+
+model Provinsi {
+  id            Int             @id
+  nama          String          @unique
+  slug          String          @unique
+  zona          String          // WIB | WITA | WIT
+  users         User[]
+  acara         Acara[]
+  penyelenggara Penyelenggara[]
+}
+
+model Kategori {
+  id    Int     @id @default(autoincrement())
+  nama  String  @unique
+  slug  String  @unique
+  warna String
+  acara Acara[]
+}
+
+model Acara {
+  id              String    @id @default(cuid())
+  penyelenggaraId String
+  penyelenggara   Penyelenggara @relation(fields: [penyelenggaraId], references: [id])
+  judul           String
+  slug            String    @unique
+  jenis           String    // PELATIHAN | SEMINAR | WORKSHOP | WEBINAR | SERTIFIKASI
+  kategoriId      Int
+  kategori        Kategori  @relation(fields: [kategoriId], references: [id])
+  format          String    // LURING | DARING | HYBRID
+  deskripsi       String
+  agenda          String    @default("[]") // JSON string[]
+  mulai           DateTime
+  selesai         DateTime
+  zonaWaktu       String    // WIB | WITA | WIT
+  provinsiId      Int?
+  provinsi        Provinsi? @relation(fields: [provinsiId], references: [id])
+  kota            String?
+  alamat          String?
+  lat             Float?
+  lng             Float?
+  linkDaring      String?
+  tingkat         String    @default("DASAR") // DASAR | MENENGAH | LANJUT
+  adaSertifikat   Boolean   @default(true)
+  sertifikatSemuaLunas Boolean @default(false) // webinar: semua peserta lunas dapat sertifikat
+  jamPelajaran    Int       @default(0)
+  status          String    @default("DRAF") // DRAF | MENUNGGU_REVIEW | TERBIT | DITOLAK | DIBATALKAN | SELESAI
+  alasanPenolakan String?
+  tersembunyi     Boolean   @default(false) // disembunyikan sementara karena laporan
+  danaDicairkan   Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  pembicara       Pembicara[]
+  jenisTiket      JenisTiket[]
+  kodePromo       KodePromo[]
+  pendaftaran     Pendaftaran[]
+  ulasan          Ulasan[]
+  favorit         Favorit[]
+  laporan         Laporan[]
+
+  @@index([status, mulai])
+}
+
+model Pembicara {
+  id      String @id @default(cuid())
+  acaraId String
+  acara   Acara  @relation(fields: [acaraId], references: [id], onDelete: Cascade)
+  nama    String
+  jabatan String
+  urutan  Int    @default(0)
+}
+
+model JenisTiket {
+  id          String   @id @default(cuid())
+  acaraId     String
+  acara       Acara    @relation(fields: [acaraId], references: [id], onDelete: Cascade)
+  nama        String
+  harga       Int
+  kuota       Int
+  terjual     Int      @default(0) // termasuk yang sedang dikunci (MENUNGGU_BAYAR)
+  akhirJual   DateTime?
+  pendaftaran Pendaftaran[]
+  daftarTunggu DaftarTunggu[]
+}
+
+model KodePromo {
+  id            String   @id @default(cuid())
+  acaraId       String
+  acara         Acara    @relation(fields: [acaraId], references: [id], onDelete: Cascade)
+  kode          String
+  tipe          String   // PERSEN | NOMINAL
+  nilai         Int
+  kuota         Int
+  terpakai      Int      @default(0)
+  berlakuHingga DateTime
+
+  @@unique([acaraId, kode])
+}
+
+model Pendaftaran {
+  id           String     @id @default(cuid())
+  kode         String     @unique
+  acaraId      String
+  acara        Acara      @relation(fields: [acaraId], references: [id])
+  pesertaId    String
+  peserta      User       @relation(fields: [pesertaId], references: [id])
+  jenisTiketId String
+  jenisTiket   JenisTiket @relation(fields: [jenisTiketId], references: [id])
+  jumlah       Int
+  namaSertifikat String
+  email        String
+  whatsapp     String
+  instansi     String
+  jabatan      String?
+  kodePromo    String?
+  subtotal     Int
+  diskon       Int        @default(0)
+  total        Int
+  status       String     @default("MENUNGGU_BAYAR") // MENUNGGU_BAYAR | LUNAS | KEDALUWARSA | DIBATALKAN | REFUND
+  refund       Int        @default(0)
+  batasBayar   DateTime?
+  klaimBayarPada DateTime? // peserta menyatakan sudah transfer (mode manual)
+  createdAt    DateTime   @default(now())
+  pembayaran   Pembayaran?
+  tiket        Tiket[]
+}
+
+model Pembayaran {
+  id            String    @id @default(cuid())
+  pendaftaranId String    @unique
+  pendaftaran   Pendaftaran @relation(fields: [pendaftaranId], references: [id])
+  metode        String    // VA_BCA | VA_MANDIRI | VA_BRI | QRIS | GOPAY | OVO | GRATIS
+  nomorBayar    String
+  jumlah        Int
+  status        String    @default("MENUNGGU") // MENUNGGU | BERHASIL | GAGAL | DIKEMBALIKAN
+  dibayarPada   DateTime?
+}
+
+model Tiket {
+  id            String      @id @default(cuid())
+  kode          String      @unique // dicetak di QR beserta tanda tangan HMAC
+  pendaftaranId String
+  pendaftaran   Pendaftaran @relation(fields: [pendaftaranId], references: [id])
+  namaPemegang  String
+  checkInPada   DateTime?
+  checkInOlehId String?
+  checkInOleh   User?       @relation("PetugasCheckIn", fields: [checkInOlehId], references: [id])
+  sertifikat    Sertifikat?
+}
+
+model Sertifikat {
+  id             String   @id @default(cuid())
+  tiketId        String   @unique
+  tiket          Tiket    @relation(fields: [tiketId], references: [id])
+  nomor          String   @unique
+  nama           String
+  judulAcara     String
+  penyelenggara  String
+  tanggalAcara   DateTime
+  jamPelajaran   Int
+  hash           String
+  diterbitkanPada DateTime @default(now())
+}
+
+model Ulasan {
+  id        String   @id @default(cuid())
+  acaraId   String
+  acara     Acara    @relation(fields: [acaraId], references: [id])
+  pesertaId String
+  peserta   User     @relation(fields: [pesertaId], references: [id])
+  rating    Int
+  komentar  String
+  createdAt DateTime @default(now())
+
+  @@unique([acaraId, pesertaId])
+}
+
+model Favorit {
+  pesertaId String
+  peserta   User   @relation(fields: [pesertaId], references: [id])
+  acaraId   String
+  acara     Acara  @relation(fields: [acaraId], references: [id])
+
+  @@id([pesertaId, acaraId])
+}
+
+model Laporan {
+  id        String   @id @default(cuid())
+  pelaporId String
+  pelapor   User     @relation(fields: [pelaporId], references: [id])
+  acaraId   String
+  acara     Acara    @relation(fields: [acaraId], references: [id])
+  alasan    String
+  status    String   @default("BARU") // BARU | DITINDAKLANJUTI | DIABAIKAN
+  keputusan String?
+  createdAt DateTime @default(now())
+
+  @@unique([pelaporId, acaraId])
+}
+
+model DaftarTunggu {
+  id           String     @id @default(cuid())
+  jenisTiketId String
+  jenisTiket   JenisTiket @relation(fields: [jenisTiketId], references: [id])
+  userId       String
+  user         User       @relation(fields: [userId], references: [id])
+  status       String     @default("MENUNGGU") // MENUNGGU | DITAWARI | SELESAI
+  ditawariPada DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@unique([jenisTiketId, userId])
+}
+
+model Notifikasi {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  tingkat   String   // KRITIS | TINDAKAN | PELUANG | INFO
+  judul     String
+  konteks   String
+  aksiLabel String?
+  aksiUrl   String?
+  kunci     String?  // mencegah notifikasi ganda untuk pemicu yang sama
+  dibaca    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kunci])
+}
+
+model OutboxPesan {
+  id      String   @id @default(cuid())
+  kanal   String   // EMAIL | WHATSAPP
+  tujuan  String
+  isi     String
+  status  String   @default("TERKIRIM") // TERKIRIM | DITUNDA_JAM_TENANG
+  waktu   DateTime @default(now())
+}
+
+model Pencairan {
+  id              String   @id @default(cuid())
+  penyelenggaraId String
+  penyelenggara   Penyelenggara @relation(fields: [penyelenggaraId], references: [id])
+  jumlah          Int
+  status          String   @default("DIPROSES") // DIPROSES | SELESAI
+  waktu           DateTime @default(now())
+}
+
+model Kontak {
+  id        String   @id @default(cuid())
+  nama      String
+  email     String
+  lembaga   String
+  pesan     String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id     String   @id @default(cuid())
+  userId String?
+  aksi   String
+  target String
+  detail String   @default("{}")
+  waktu  DateTime @default(now())
+}
+
+model Pengaturan {
+  kunci String @id
+  nilai String
+}
