@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDM Nusantara</title>
+<meta name="claude:search" content="Platform informasi dan pendaftaran pelatihan, seminar, workshop, dan webinar SDM berskala nasional Indonesia. Peserta mencari acara per kategori dan provinsi, mendaftar, membayar secara simulasi, menerima e-tiket QR dan e-sertifikat. Penyelenggara membuat acara, melihat pendaftar, melakukan check-in, dan menerbitkan sertifikat. Tampilan biru indigo dengan aksen oranye, mirip situs tiket acara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8fafc,#0b1220);--card:light-dark(#fff,#111a2e);--ink:light-dark(#0f172a,#e8edf7);--soft:light-dark(#475569,#a3b1c8);
+--line:light-dark(#e2e8f0,#22304a);--pri:#1d4ed8;--pri2:light-dark(#dbe6ff,#1a2b57);--acc:#f97316;--acc2:light-dark(#ffedd5,#3a2412);
+--ok:#16a34a;--ok2:light-dark(#dcfce7,#0f2e1c);--bad:#dc2626;--bad2:light-dark(#fee2e2,#3a1414);--dark:#0f172a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:700}h3{font-size:18px;font-weight:700}
+a{color:var(--pri)}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.b1{background:var(--pri);color:#fff}.b1:hover{filter:brightness(1.1)}
+.b2{background:var(--acc);color:#fff}.b2:hover{filter:brightness(1.06)}
+.b3{background:transparent;color:var(--ink);border-color:var(--line)}.b3:hover{border-color:var(--pri)}
+.bd{background:transparent;color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:90px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--acc));display:inline-block}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav nav a{color:#cbd5e1;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.nav nav a.on,.nav nav a:hover{color:#fff;background:#1e293b}
+.who{font-size:13px;color:#cbd5e1}
+.hero{background:var(--dark);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1 b{background:linear-gradient(90deg,#60a5fa,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#cbd5e1;font-size:18px;margin:16px 0 24px;max-width:560px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+.hero .badge{background:#3a2412;color:#fdba74;margin-bottom:16px}
+.search{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;background:#fff;padding:8px;border-radius:16px}
+.search input,.search select{border:0;background:#f1f5f9;color:#0f172a}
+.stack3{display:grid;gap:14px}
+.float{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.float:nth-child(2){margin-left:40px}.float:nth-child(3){margin-left:12px}
+.float .d{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font:800 13px "Plus Jakarta Sans";text-align:center;line-height:1.1}
+.float small{color:#94a3b8;display:block}
+.stats{background:var(--pri);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:24px;padding-bottom:24px}
+.stats b{font:800 clamp(26px,4vw,40px) "Plus Jakarta Sans";color:#fed7aa;display:block;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:#dbeafe}
+section.s{padding:48px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sh p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ev{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.ev:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,23,42,.12)}
+.poster{height:132px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.poster .t{font:700 13px Inter;opacity:.9}
+.poster .k{font:800 20px/1.15 "Plus Jakarta Sans"}
+.ev .bd2{padding:16px;display:grid;gap:8px;flex:1}
+.ev h3{font-size:17px}
+.meta{font-size:14px;color:var(--soft);display:grid;gap:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.price{font:800 18px "Plus Jakarta Sans";font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pri2);color:var(--pri);white-space:nowrap}
+.pill.o{background:var(--acc2);color:var(--acc)}.pill.g{background:var(--ok2);color:var(--ok)}.pill.r{background:var(--bad2);color:var(--bad)}.pill.n{background:var(--line);color:var(--soft)}
+.ver{color:var(--ok);font-weight:600;font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cat{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;color:var(--ink);font:600 15px Inter;min-height:72px;display:grid;gap:2px}
+.cat small{color:var(--soft);font-weight:400}
+.cat:hover{border-color:var(--pri)}
+.prov{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:14px}
+.bar div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar div i{display:block;height:100%;background:var(--pri);border-radius:7px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;font:800 16px "Plus Jakarta Sans";margin-bottom:12px}
+.step p{color:var(--soft);font-size:15px}
+.cta{background:var(--dark);color:#fff;border-radius:20px;padding:36px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.cta p{color:#cbd5e1}
+footer{background:var(--dark);color:#94a3b8;padding:32px 0;margin-top:48px;font-size:14px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:28px 0}
+.filters{display:grid;gap:12px;align-content:start;position:sticky;top:84px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:28px 0}
+.dhero{border-radius:20px;padding:28px;color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:end;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.side{position:sticky;top:84px;align-self:start}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;align-items:center;cursor:pointer}
+.tk.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri2)}
+.tk small{color:var(--soft);display:block}
+.agenda li{margin-bottom:6px}
+.spk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font:800 15px "Plus Jakarta Sans"}
+.stepper{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.stepper span{flex:1;min-width:120px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--soft)}
+.stepper span.on{border-color:var(--pri);color:var(--pri)}.stepper span.done{background:var(--ok2);color:var(--ok);border-color:transparent}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.va{font:700 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:center;border:2px dashed var(--line);border-radius:18px;padding:20px;background:var(--card)}
+.qr{background:#fff;padding:10px;border-radius:12px;width:180px;height:180px;display:grid;place-items:center}
+.qr img,.qr canvas{width:160px!important;height:160px!important}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink)}.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{font:800 28px "Plus Jakarta Sans";display:block;font-variant-numeric:tabular-nums}.kpi span{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:13px}
+.cert{background:#fffdf7;color:#1f2937;border:10px double #1d4ed8;border-radius:8px;padding:32px;text-align:center;display:grid;gap:10px}
+.cert h2{color:#1d4ed8;font-size:30px;letter-spacing:.5px}
+.cert .nm{font:800 30px "Plus Jakarta Sans";color:#0f172a;border-bottom:2px solid #f97316;display:inline-block;padding:0 24px 6px;margin:6px auto}
+.empty{text-align:center;padding:40px 20px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:8px}
+.toast div{background:var(--dark);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:340px;font-size:14px;border-left:4px solid var(--ok)}
+.toast div.e{border-left-color:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.6);display:grid;place-items:center;z-index:40;padding:16px}
+.modal>div{max-width:460px;width:100%}
+.sticky-m{display:none}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.hero .wrap,.detail,.layout{grid-template-columns:minmax(0,1fr)}.filters,.side{position:static}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-r{display:none}}
+@media(max-width:600px){.search{grid-template-columns:minmax(0,1fr)}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.form,.pay{grid-template-columns:minmax(0,1fr)}.ticket{grid-template-columns:minmax(0,1fr)}.qr{margin:auto}.bar{grid-template-columns:110px minmax(0,1fr) 32px}.steps{grid-template-columns:minmax(0,1fr)}
+.sticky-m{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:var(--dark);z-index:30}.sticky-m a{width:100%}body{padding-bottom:64px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#beranda"><i></i>SDM Nusantara</a>
+<nav id="nav">
+<a href="#beranda" data-r="beranda">Beranda</a>
+<a href="#acara" data-r="acara">Jelajahi Acara</a>
+<a href="#akun" data-r="akun">Tiket &amp; Sertifikat</a>
+<a href="#verifikasi" data-r="verifikasi">Cek Sertifikat</a>
+<a href="#panel" data-r="panel" id="navPanel" hidden>Panel Penyelenggara</a>
+</nav>
+<span class="who" id="who">Menyambungkan…</span>
+</div></header>
+<main id="app"><div class="wrap empty">Memuat SDM Nusantara…</div></main>
+<footer><div class="wrap row between">
+<span><b style="color:#fff">SDM Nusantara</b> · Platform pelatihan, seminar, dan workshop SDM se-Indonesia</span>
+<span>Pembayaran, email, dan WhatsApp di versi ini masih simulasi.</span>
+</div></footer>
+<div class="toast" id="toast"></div>
+<div id="modal"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>n===0?'Gratis':'Rp '+Number(n).toLocaleString('id-ID');
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const tgl=(d)=>{const [y,m,dd]=d.split('-').map(Number);const w=new Date(y,m-1,dd).getDay();return `${HARI[w]}, ${dd} ${BULAN[m-1]} ${y}`};
+const tglPendek=d=>{const [y,m,dd]=d.split('-').map(Number);return `${dd} ${BULAN[m-1].slice(0,3)} ${y}`};
+const today=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
+const rnd=(n,set='ABCDEFGHJKLMNPQRSTUVWXYZ23456789')=>Array.from({length:n},()=>set[Math.floor(Math.random()*set.length)]).join('');
+const toast=(m,e)=>{const d=document.createElement('div');d.textContent=m;if(e)d.className='e';$('#toast').append(d);setTimeout(()=>d.remove(),4200)};
+const KAT=['Kepemimpinan','Rekrutmen & Talenta','K3','Digital & Data','Keuangan','Pelayanan Publik','Soft Skill','Sertifikasi BNSP','Hukum Ketenagakerjaan','Pengembangan Organisasi'];
+const JENIS=['Pelatihan','Seminar','Workshop','Webinar','Sertifikasi'];
+const FORMAT=['Luring','Daring','Hybrid'];
+const PROV=['DKI Jakarta','Jawa Barat','Jawa Tengah','DI Yogyakarta','Jawa Timur','Bali','Sumatera Utara','Sumatera Barat','Riau','Sumatera Selatan','Lampung','Kalimantan Barat','Kalimantan Timur','Kalimantan Selatan','Sulawesi Selatan','Sulawesi Utara','Nusa Tenggara Barat','Nusa Tenggara Timur','Maluku','Papua','Banten','Aceh','Jambi','Bengkulu','Kepulauan Riau','Bangka Belitung','Kalimantan Tengah','Kalimantan Utara','Sulawesi Tengah','Sulawesi Tenggara','Gorontalo','Sulawesi Barat','Maluku Utara','Papua Barat','Papua Selatan','Papua Tengah','Papua Pegunungan','Papua Barat Daya'];
+const COL=['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#0369a1','#15803d','#c2410c','#4338ca','#0e7490'];
+const kcol=k=>COL[Math.max(0,KAT.indexOf(k))%COL.length];
+
+/* Data contoh bawaan. Acara buatan penyelenggara disimpan di database bersama. */
+const T=(nama,harga,kuota,terjual)=>({nama,harga,kuota,terjual});
+const SAMPLE=[
+{id:'s01',judul:'Strategic HR Business Partner: Dari Administrasi ke Mitra Strategis',jenis:'Pelatihan',kategori:'Kepemimpinan',format:'Luring',prov:'DKI Jakarta',kota:'Jakarta Selatan',tempat:'Hotel Ayana Midplaza, Jl. Jend. Sudirman Kav. 10-11',tanggal:'2027-01-20',jam:'08.30–16.30',zona:'WIB',penyelenggara:'Akademi HR Indonesia',ver:true,jp:16,tingkat:'Menengah',sert:true,tiket:[T('Early Bird',2750000,20,18),T('Reguler',3250000,40,21)],desk:'Program dua hari untuk praktisi HR yang ingin berperan sebagai mitra strategis manajemen: membaca laporan bisnis, menyusun workforce plan, dan mempresentasikan inisiatif SDM dengan bahasa angka.',agenda:['Peran HRBP dan model Ulrich','Membaca P&L untuk praktisi HR','Workforce planning berbasis data','Studi kasus dan presentasi kelompok'],pembicara:[['Rina Wulandari','HR Director, perusahaan FMCG'],['Andi Pratama','Konsultan Organisasi']]},
+{id:'s02',judul:'Webinar Gratis: Rekrutmen Berbasis Kompetensi di Era AI',jenis:'Webinar',kategori:'Rekrutmen & Talenta',format:'Daring',prov:'Nasional',kota:'Zoom Meeting',tempat:'Tautan Zoom dikirim setelah mendaftar',tanggal:'2027-01-08',jam:'13.00–15.00',zona:'WIB',penyelenggara:'Komunitas Rekruter Nusantara',ver:true,jp:2,tingkat:'Dasar',sert:true,tiket:[T('Gratis',0,1000,612)],desk:'Bagaimana menyusun competency-based interview, memakai alat bantu AI untuk penyaringan CV tanpa bias, dan mengukur kualitas rekrutmen.',agenda:['Kerangka kompetensi','Wawancara berbasis perilaku (STAR)','AI untuk screening: peluang dan risiko','Tanya jawab'],pembicara:[['Dimas Hakim','Talent Acquisition Lead']]},
+{id:'s03',judul:'Sertifikasi BNSP Manajer SDM (Skema Okupasi)',jenis:'Sertifikasi',kategori:'Sertifikasi BNSP',format:'Hybrid',prov:'Jawa Timur',kota:'Surabaya',tempat:'Gedung Graha Pena Lt. 5, Surabaya',tanggal:'2027-02-10',jam:'08.00–17.00',zona:'WIB',penyelenggara:'LSP SDM Mandiri',ver:true,jp:40,tingkat:'Lanjut',sert:true,tiket:[T('Reguler',6500000,30,22)],desk:'Pelatihan 4 hari dan uji kompetensi oleh asesor BNSP untuk skema Manajer SDM. Peserta yang kompeten mendapat sertifikat BNSP berlaku 3 tahun.',agenda:['Pra-asesmen dan portofolio','Pelatihan unit kompetensi','Uji tulis dan wawancara','Pengumuman hasil'],pembicara:[['Bambang Sutrisno','Asesor Kompetensi BNSP']]},
+{id:'s04',judul:'Workshop K3 untuk Supervisor Lapangan',jenis:'Workshop',kategori:'K3',format:'Luring',prov:'Kalimantan Timur',kota:'Balikpapan',tempat:'Gran Senyiur Hotel, Balikpapan',tanggal:'2027-01-27',jam:'08.00–16.00',zona:'WITA',penyelenggara:'Safety First Training Center',ver:true,jp:8,tingkat:'Dasar',sert:true,tiket:[T('Reguler',1450000,35,33)],desk:'Workshop praktis identifikasi bahaya (HIRADC), safety talk harian, dan investigasi insiden untuk supervisor di sektor tambang dan migas.',agenda:['Regulasi K3 terbaru','HIRADC langkah demi langkah','Simulasi safety talk','Investigasi insiden dengan metode 5 Why'],pembicara:[['Yohanes Lado','Ahli K3 Umum']]},
+{id:'s05',judul:'Seminar Nasional Pelayanan Publik Berbasis Digital',jenis:'Seminar',kategori:'Pelayanan Publik',format:'Hybrid',prov:'Sulawesi Selatan',kota:'Makassar',tempat:'Universitas Hasanuddin, Makassar',tanggal:'2027-02-03',jam:'09.00–14.00',zona:'WITA',penyelenggara:'Asosiasi Aparatur Inovatif',ver:true,jp:4,tingkat:'Dasar',sert:true,tiket:[T('Luring',150000,200,96),T('Daring',0,800,310)],desk:'Seminar untuk ASN dan pegawai BUMN/BUMD tentang transformasi layanan publik, kanal pengaduan digital, dan pengukuran kepuasan masyarakat.',agenda:['Keynote: arah transformasi layanan publik','Panel: praktik baik pemerintah daerah','Sesi kelas: indeks kepuasan masyarakat'],pembicara:[['Dr. Sitti Rahmah','Akademisi Administrasi Publik'],['Arif Mansur','Kepala Dinas Kominfo kabupaten']]},
+{id:'s06',judul:'People Analytics dengan Excel & Power BI',jenis:'Pelatihan',kategori:'Digital & Data',format:'Daring',prov:'Nasional',kota:'Zoom Meeting',tempat:'Kelas daring interaktif, rekaman tersedia 30 hari',tanggal:'2027-01-15',jam:'09.00–12.00',zona:'WIB',penyelenggara:'DataHR Academy',ver:true,jp:12,tingkat:'Menengah',sert:true,tiket:[T('Early Bird',650000,50,50),T('Reguler',850000,100,47)],desk:'Empat sesi praktik membangun dashboard turnover, absensi, dan produktivitas karyawan dari data HRIS sederhana.',agenda:['Membersihkan data HR','Metrik turnover dan retensi','Dashboard di Power BI','Bercerita dengan data ke manajemen'],pembicara:[['Nadia Putri','People Analytics Specialist']]},
+{id:'s07',judul:'Penyusunan Peraturan Perusahaan & PKB Pasca UU Cipta Kerja',jenis:'Workshop',kategori:'Hukum Ketenagakerjaan',format:'Luring',prov:'Jawa Barat',kota:'Bandung',tempat:'Hotel Savoy Homann, Bandung',tanggal:'2027-02-17',jam:'08.30–16.00',zona:'WIB',penyelenggara:'Lembaga Hukum Ketenagakerjaan Parahyangan',ver:true,jp:8,tingkat:'Menengah',sert:true,tiket:[T('Reguler',1850000,40,12)],desk:'Membedah kewajiban perusahaan, struktur PP dan PKB, serta proses pengesahan di dinas ketenagakerjaan.',agenda:['Kerangka hukum terbaru','Klausul wajib dan yang sering keliru','Simulasi perundingan PKB'],pembicara:[['Hendra Gunawan, S.H.','Praktisi Hukum Ketenagakerjaan']]},
+{id:'s08',judul:'Coaching Skills for Leaders',jenis:'Pelatihan',kategori:'Soft Skill',format:'Luring',prov:'Bali',kota:'Denpasar',tempat:'Prama Sanur Beach Bali',tanggal:'2027-03-04',jam:'09.00–17.00',zona:'WITA',penyelenggara:'Bali Leadership Institute',ver:true,jp:16,tingkat:'Menengah',sert:true,tiket:[T('Reguler',3900000,24,9)],desk:'Pelatihan dua hari model GROW, mendengar aktif, dan memberi umpan balik yang membangun, dengan praktik coaching berpasangan.',agenda:['Pola pikir coaching','Model GROW','Praktik berpasangan dan umpan balik'],pembicara:[['Made Ariasa','Executive Coach ICF PCC']]},
+{id:'s09',judul:'Manajemen Kinerja dengan OKR dan KPI',jenis:'Seminar',kategori:'Pengembangan Organisasi',format:'Luring',prov:'Sumatera Utara',kota:'Medan',tempat:'JW Marriott Medan',tanggal:'2027-01-30',jam:'09.00–15.00',zona:'WIB',penyelenggara:'Forum HR Sumatera',ver:true,jp:6,tingkat:'Dasar',sert:true,tiket:[T('Reguler',450000,150,88)],desk:'Kapan memakai OKR, kapan KPI, dan cara menyelaraskan sasaran individu dengan strategi perusahaan.',agenda:['OKR vs KPI','Cascading sasaran','Review kinerja yang adil'],pembicara:[['Lestari Siregar','Head of Performance Management']]},
+{id:'s10',judul:'Kelas Payroll & PPh 21 Skema TER',jenis:'Pelatihan',kategori:'Keuangan',format:'Daring',prov:'Nasional',kota:'Zoom Meeting',tempat:'Kelas daring, materi dan template Excel dibagikan',tanggal:'2027-01-22',jam:'13.00–16.00',zona:'WIB',penyelenggara:'Pajak & Payroll Center',ver:true,jp:6,tingkat:'Dasar',sert:true,tiket:[T('Reguler',350000,300,141)],desk:'Menghitung gaji, BPJS, dan PPh 21 dengan tarif efektif rata-rata, lengkap dengan template Excel siap pakai.',agenda:['Komponen gaji dan BPJS','PPh 21 TER bulanan','Rekonsiliasi akhir tahun'],pembicara:[['Agus Salim, BKP','Konsultan Pajak']]},
+{id:'s11',judul:'Onboarding Karyawan yang Membuat Betah',jenis:'Webinar',kategori:'Rekrutmen & Talenta',format:'Daring',prov:'Nasional',kota:'Zoom Meeting',tempat:'Tautan Zoom dikirim setelah mendaftar',tanggal:'2026-12-12',jam:'15.00–16.30',zona:'WIB',penyelenggara:'Komunitas Rekruter Nusantara',ver:true,jp:2,tingkat:'Dasar',sert:true,tiket:[T('Gratis',0,500,433)],desk:'Merancang 90 hari pertama karyawan baru: buddy program, checklist, dan pengukuran keberhasilan onboarding.',agenda:['Pre-boarding','Program buddy','Evaluasi 30-60-90 hari'],pembicara:[['Sarah Natalia','Employee Experience Manager']]},
+{id:'s12',judul:'Pelatihan Training of Trainers (ToT) Fasilitator Internal',jenis:'Pelatihan',kategori:'Pengembangan Organisasi',format:'Luring',prov:'DI Yogyakarta',kota:'Yogyakarta',tempat:'Royal Ambarrukmo Yogyakarta',tanggal:'2027-03-11',jam:'08.30–16.30',zona:'WIB',penyelenggara:'Pusat Pengembangan SDM Mataram',ver:true,jp:24,tingkat:'Lanjut',sert:true,tiket:[T('Early Bird',3200000,15,6),T('Reguler',3800000,25,0)],desk:'Tiga hari menyiapkan karyawan senior menjadi fasilitator pelatihan internal: desain sesi, teknik fasilitasi, dan evaluasi Kirkpatrick.',agenda:['Prinsip pembelajaran orang dewasa','Desain sesi dan media','Praktik mengajar dengan umpan balik','Evaluasi pelatihan'],pembicara:[['Prof. Wahyu Hidayat','Pakar Pendidikan Orang Dewasa']]}
+];
+
+/* Penyimpanan: database bersama bila tersedia, jika tidak memakai penyimpanan lokal (mode demo). */
+const S={db:null,user:null,uid:null,admin:false,mode:'lokal',acaraDb:[],mine:[],allRegs:null,lokal:{}};
+const LKEY='sdmn-demo-v1';
+try{S.lokal=JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){S.lokal={}}
+const saveLokal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(S.lokal))}catch(e){}};
+S.lokal.acara??=[];S.lokal.regs??={};S.lokal.cert??={};
+S.uid='tamu-'+(S.lokal.tamu??=rnd(8));S.mine=S.lokal.regs[S.uid]||[];
+
+const store={
+async saveMine(items){S.mine=items;if(S.mode==='db'){await S.db.doc('pendaftaran/'+S.uid).set({items,u:Date.now()})}else{S.lokal.regs[S.uid]=items;saveLokal()}},
+async saveRegs(uid,items){if(S.mode==='db'){await S.db.doc('pendaftaran/'+uid).set({items,u:Date.now()})}else{S.lokal.regs[uid]=items;saveLokal()}if(uid===S.uid)S.mine=items},
+async loadAll(){if(S.mode==='db'){const q=await S.db.collection('pendaftaran').get();const o={};q.docs.forEach(d=>o[d.id]=(d.data().items||[]));return o}return S.lokal.regs},
+async saveAcara(a){if(S.mode==='db'){await S.db.doc('acara/'+a.id).set(a)}else{const i=S.lokal.acara.findIndex(x=>x.id===a.id);if(i>=0)S.lokal.acara[i]=a;else S.lokal.acara.push(a);saveLokal();S.acaraDb=S.lokal.acara}},
+async saveCert(c){if(S.mode==='db'){await S.db.doc('sertifikat/'+c.nomor.replace(/\//g,'-')).set(c)}else{S.lokal.cert[c.nomor]=c;saveLokal()}},
+async getCert(no){if(S.mode==='db'){const s=await S.db.doc('sertifikat/'+no.replace(/\//g,'-')).get();return s.exists?s.data():null}return S.lokal.cert[no]||null}
+};
+const allAcara=()=>[...SAMPLE,...S.acaraDb.filter(a=>a.status==='terbit')];
+const byId=id=>[...SAMPLE,...S.acaraDb].find(a=>a.id===id);
+const minHarga=a=>Math.min(...a.tiket.map(t=>t.harga));
+const sisa=a=>a.tiket.reduce((s,t)=>s+Math.max(0,t.kuota-t.terjual-mineCount(a.id,t.nama)),0);
+const kuotaTotal=a=>a.tiket.reduce((s,t)=>s+t.kuota,0);
+const mineCount=(id,nama)=>S.mine.filter(r=>r.acaraId===id&&r.tiket===nama&&r.status!=='Dibatalkan'&&r.status!=='Kedaluwarsa').reduce((s,r)=>s+r.jumlah,0);
+const lewat=a=>a.tanggal<today();
+
+/* ---------- Kartu acara ---------- */
+const evCard=a=>{const s=sisa(a),pct=1-s/kuotaTotal(a);return `<a class="card ev" href="#a-${esc(a.id)}">
+<div class="poster" style="background:linear-gradient(135deg,${kcol(a.kategori)},#0f172a)"><span class="t">${esc(a.jenis)} · ${esc(a.format)}</span><span class="k">${esc(a.kategori)}</span></div>
+<div class="bd2"><h3>${esc(a.judul)}</h3>
+<div class="meta"><span>${esc(tgl(a.tanggal))} · ${esc(a.jam)} ${esc(a.zona)}</span><span>${a.format==='Daring'?'Daring':esc(a.kota)+', '+esc(a.prov)}</span><span>${esc(a.penyelenggara)} ${a.ver?'<span class="ver">✓ Terverifikasi</span>':''}</span></div>
+<div class="row between" style="margin-top:auto"><span class="price">${minHarga(a)===0?'Gratis':'mulai '+rp(minHarga(a))}</span>${lewat(a)?'<span class="pill n">Selesai</span>':s===0?'<span class="pill r">Kuota habis</span>':pct>=.8?'<span class="pill o">Segera penuh</span>':`<span class="pill g">Sisa ${s}</span>`}</div></div></a>`};
+
+/* ---------- Halaman ---------- */
+const V={};
+V.beranda=()=>{const ev=allAcara(),up=ev.filter(a=>!lewat(a));const provs={};ev.forEach(a=>provs[a.prov]=(provs[a.prov]||0)+1);const pv=Object.entries(provs).sort((a,b)=>b[1]-a[1]);const mx=pv[0]?.[1]||1;
+const peserta=ev.reduce((s,a)=>s+a.tiket.reduce((x,t)=>x+t.terjual,0),0)+S.mine.length;const pen=new Set(ev.map(a=>a.penyelenggara)).size;
+const hot=[...up].sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).slice(0,3);
+return `<section class="hero"><div class="wrap"><div>
+<span class="badge">Platform Pelatihan SDM Nasional</span>
+<h1>Tingkatkan <b>Kompetensi</b>, dari Sabang sampai Merauke</h1>
+<p class="lead">Temukan pelatihan, seminar, workshop, webinar, dan sertifikasi SDM dari penyelenggara terverifikasi di seluruh Indonesia. Daftar, bayar, dan dapatkan sertifikat dalam satu tempat.</p>
+<form class="search" id="cari"><input id="q" placeholder="Cari topik, mis. rekrutmen, K3, payroll" aria-label="Kata kunci"><select id="qp" aria-label="Provinsi"><option value="">Semua provinsi</option><option>Nasional</option>${PROV.map(p=>`<option>${p}</option>`).join('')}</select><select id="qk" aria-label="Kategori"><option value="">Semua kategori</option>${KAT.map(k=>`<option>${esc(k)}</option>`).join('')}</select><button class="b2">Cari Pelatihan</button></form>
+<div class="row" style="margin-top:18px"><a class="btn b3" style="color:#fff;border-color:#334155" href="#panel">Publikasikan Acara Anda</a><a href="#cara" style="color:#93c5fd">Lihat cara kerjanya</a></div>
+</div><div class="stack3 hero-r">${hot.map(a=>{const [y,m,d]=a.tanggal.split('-');return `<a class="float" href="#a-${a.id}" style="color:#fff;text-decoration:none"><span class="d" style="background:${kcol(a.kategori)}">${+d}<br>${BULAN[+m-1].slice(0,3)}</span><span><b>${esc(a.judul)}</b><small>${esc(a.format==='Daring'?'Daring':a.kota)} · ${minHarga(a)===0?'Gratis':rp(minHarga(a))}</small></span></a>`}).join('')}</div></div></section>
+<div class="stats"><div class="wrap">
+<div><b data-n="${up.length}">0</b><span>acara mendatang</span></div>
+<div><b data-n="${peserta}">0</b><span>peserta terdaftar</span></div>
+<div><b data-n="${pen}">0</b><span>penyelenggara terverifikasi</span></div>
+<div><b data-n="${Object.keys(provs).filter(p=>p!=='Nasional').length}">0</b><span>provinsi terjangkau + daring nasional</span></div></div></div>
+<section class="s"><div class="wrap"><div class="sh"><div><h2>Acara terdekat</h2><p>Jadwal yang paling dekat dengan hari ini.</p></div><a class="btn b3" href="#acara">Lihat semua acara</a></div>
+<div class="grid">${[...up].sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).slice(0,6).map(evCard).join('')}</div>
+<p class="note" style="margin-top:12px">Acara di atas adalah data contoh untuk demo.</p></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><div class="sh"><div><h2>Jelajahi per kategori</h2><p>Sepuluh bidang pengembangan SDM.</p></div></div>
+<div class="cats">${KAT.map(k=>`<button class="cat" data-kat="${esc(k)}" style="border-left:4px solid ${kcol(k)}">${esc(k)}<small>${ev.filter(a=>a.kategori===k).length} acara</small></button>`).join('')}</div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px">
+<div><h2 style="margin-bottom:16px">Sebaran acara per wilayah</h2><div class="prov">${pv.map(([p,n])=>`<button class="bar" data-prov="${esc(p)}" style="background:none;border:0;color:var(--ink);padding:0;min-height:32px;font-weight:500"><span style="text-align:left">${esc(p)}</span><div><i style="width:${n/mx*100}%"></i></div><b>${n}</b></button>`).join('')}</div></div>
+<div id="cara"><h2 style="margin-bottom:16px">Cara kerjanya</h2><div class="steps" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="step"><b>1</b><h3>Cari</h3><p>Filter per kategori, provinsi, format, dan harga.</p></div>
+<div class="step"><b>2</b><h3>Daftar</h3><p>Isi data, pilih tiket, bayar lewat VA, QRIS, atau e-wallet.</p></div>
+<div class="step"><b>3</b><h3>Hadir</h3><p>Tunjukkan e-tiket QR saat check-in.</p></div>
+<div class="step"><b>4</b><h3>Sertifikat</h3><p>Unduh e-sertifikat yang bisa diverifikasi siapa pun.</p></div></div></div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Anda penyelenggara pelatihan?</h2><p>Publikasikan acara, kelola pendaftar, check-in dengan QR, dan terbitkan sertifikat massal.</p></div><a class="btn b2" href="#panel">Buka Panel Penyelenggara</a></div></div></section>
+<div class="sticky-m"><a class="btn b2" href="#acara">Cari Pelatihan</a></div>`};
+
+const F={q:'',prov:'',kat:'',jenis:'',format:'',harga:'',urut:'tanggal',lalu:false};
+V.acara=()=>`<div class="wrap layout"><aside class="filters card" style="padding:16px">
+<h3>Filter</h3>
+<label>Kata kunci<input id="fq" value="${esc(F.q)}" placeholder="Judul, penyelenggara, pembicara"></label>
+<label>Provinsi<select id="fprov"><option value="">Semua</option><option ${F.prov==='Nasional'?'selected':''}>Nasional</option>${PROV.map(p=>`<option ${F.prov===p?'selected':''}>${p}</option>`).join('')}</select></label>
+<label>Kategori<select id="fkat"><option value="">Semua</option>${KAT.map(k=>`<option ${F.kat===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+<div><div class="note" style="font-weight:600;margin-bottom:6px">Jenis</div><div class="chips">${['',...JENIS].map(j=>`<button class="chip ${F.jenis===j?'on':''}" data-f="jenis" data-v="${j}">${j||'Semua'}</button>`).join('')}</div></div>
+<div><div class="note" style="font-weight:600;margin-bottom:6px">Format</div><div class="chips">${['',...FORMAT].map(j=>`<button class="chip ${F.format===j?'on':''}" data-f="format" data-v="${j}">${j||'Semua'}</button>`).join('')}</div></div>
+<div><div class="note" style="font-weight:600;margin-bottom:6px">Harga</div><div class="chips">${[['','Semua'],['gratis','Gratis'],['bayar','Berbayar']].map(([v,l])=>`<button class="chip ${F.harga===v?'on':''}" data-f="harga" data-v="${v}">${l}</button>`).join('')}</div></div>
+<label class="row" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="flalu" style="width:20px;min-height:20px" ${F.lalu?'checked':''}> Tampilkan acara yang sudah lewat</label>
+<button class="b3" id="freset">Hapus filter</button></aside>
+<div><div class="sh"><div><h2>Jelajahi acara</h2><p id="fcount"></p></div><label style="min-width:200px">Urutkan<select id="furut"><option value="tanggal">Tanggal terdekat</option><option value="murah">Harga termurah</option><option value="mahal">Harga tertinggi</option><option value="populer">Terpopuler</option></select></label></div>
+<div class="grid" id="flist"></div></div></div>`;
+const renderList=()=>{const q=F.q.toLowerCase();let l=allAcara().filter(a=>(F.lalu||!lewat(a))&&(!q||[a.judul,a.penyelenggara,a.kota,a.desk,...a.pembicara.map(p=>p[0])].join(' ').toLowerCase().includes(q))&&(!F.prov||a.prov===F.prov)&&(!F.kat||a.kategori===F.kat)&&(!F.jenis||a.jenis===F.jenis)&&(!F.format||a.format===F.format)&&(!F.harga||(F.harga==='gratis'?minHarga(a)===0:minHarga(a)>0)));
+const u=F.urut;l.sort((a,b)=>u==='murah'?minHarga(a)-minHarga(b):u==='mahal'?minHarga(b)-minHarga(a):u==='populer'?(kuotaTotal(b)-sisa(b))-(kuotaTotal(a)-sisa(a)):a.tanggal.localeCompare(b.tanggal));
+$('#fcount').textContent=`${l.length} acara ditemukan`;$('#furut').value=u;
+$('#flist').innerHTML=l.length?l.map(evCard).join(''):`<div class="empty card" style="grid-column:1/-1"><h3>Belum ada acara yang cocok</h3><p>Coba hapus beberapa filter atau pilih provinsi tetangga. Banyak acara daring juga terbuka untuk peserta dari seluruh Indonesia.</p></div>`};
+
+V.detail=id=>{const a=byId(id);if(!a)return `<div class="wrap empty"><h2>Acara tidak ditemukan</h2><p><a href="#acara">Kembali ke daftar acara</a></p></div>`;
+const mine=S.mine.filter(r=>r.acaraId===id&&r.status!=='Dibatalkan'&&r.status!=='Kedaluwarsa');
+return `<div class="wrap detail"><div style="display:grid;gap:20px">
+<div class="dhero" style="background:linear-gradient(135deg,${kcol(a.kategori)},#0f172a)"><div class="row"><span class="badge">${esc(a.jenis)}</span><span class="badge" style="background:#ffffff22;color:#fff">${esc(a.format)}</span><span class="badge" style="background:#ffffff22;color:#fff">${esc(a.kategori)}</span></div><h1 style="font-size:clamp(26px,4vw,40px)">${esc(a.judul)}</h1><span>${esc(a.penyelenggara)} ${a.ver?'· ✓ Terverifikasi':''}</span></div>
+<div class="box"><h3>Tentang acara</h3><p>${esc(a.desk)}</p>
+<div class="row"><span class="pill">Tingkat ${esc(a.tingkat)}</span>${a.jp?`<span class="pill">${a.jp} jam pelajaran</span>`:''}${a.sert?'<span class="pill g">E-sertifikat</span>':''}</div></div>
+<div class="box"><h3>Agenda</h3><ol class="agenda" style="margin:0;padding-left:20px">${a.agenda.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+<div class="box"><h3>Pembicara</h3>${a.pembicara.map(([n,j])=>`<div class="spk"><span class="av">${esc(n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><span><b>${esc(n)}</b><br><span class="note">${esc(j)}</span></span></div>`).join('')}</div>
+<div class="box"><h3>Kebijakan pembatalan</h3><p class="note" style="font-size:15px">Refund 100% bila dibatalkan paling lambat 7 hari sebelum acara, 50% sampai 3 hari sebelum acara, setelah itu tidak ada refund. Bila acara dibatalkan penyelenggara, dana kembali 100%.</p></div>
+</div><aside class="side box">
+<div class="meta" style="font-size:15px;gap:6px"><b style="color:var(--ink)">${esc(tgl(a.tanggal))}</b><span>${esc(a.jam)} ${esc(a.zona)}</span><span>${esc(a.tempat)}</span><span>${a.format==='Daring'?'Peserta dari seluruh Indonesia':esc(a.kota)+', '+esc(a.prov)}</span></div>
+${mine.length?`<div class="pill g" style="white-space:normal;padding:10px 12px;border-radius:12px">Anda sudah terdaftar (${mine.map(r=>esc(r.kode)).join(', ')}). <a href="#akun">Lihat tiket</a></div>`:''}
+<h3>Pilih tiket</h3><div id="tks">${a.tiket.map((t,i)=>{const s=Math.max(0,t.kuota-t.terjual-mineCount(a.id,t.nama));return `<div class="tk ${i===a.tiket.findIndex(x=>x.kuota-x.terjual-mineCount(a.id,x.nama)>0)?'on':''}" data-i="${i}" role="button" tabindex="0"><span><b>${esc(t.nama)}</b><small>${s>0?`Sisa ${s} dari ${t.kuota}`:'Habis'}</small></span><span class="price">${rp(t.harga)}</span></div>`}).join('')}</div>
+${lewat(a)?'<button class="b3" disabled>Acara sudah selesai</button>':sisa(a)>0?`<a class="btn b2" id="goDaftar" href="#daftar-${esc(a.id)}">Daftar Sekarang</a>`:'<button class="b3" id="waitlist">Masuk Daftar Tunggu</button>'}
+<div class="row"><button class="b3" id="share" style="flex:1">Salin info acara</button></div>
+<p class="note">Bagikan ke grup WhatsApp kantor Anda dengan tombol salin di atas.</p></aside></div>`};
+
+let REG=null;
+V.daftar=id=>{const a=byId(id);if(!a)return V.detail(id);const avail=i=>{const x=a.tiket[i];return x&&x.kuota-x.terjual-mineCount(a.id,x.nama)>0};if(!REG||REG.acaraId!==id){let ti0=0;try{ti0=Number(sessionStorage.getItem('sdmn-ti')||0)}catch(_){}if(!avail(ti0))ti0=Math.max(0,a.tiket.findIndex((_,i)=>avail(i)));REG={acaraId:id,step:1,ti:ti0,jumlah:1,promo:'',diskon:0,nama:'',email:'',wa:'',instansi:'',jabatan:'',metode:'VA BCA'}}
+const t=a.tiket[REG.ti]||a.tiket[0];const sub=t.harga*REG.jumlah,total=Math.max(0,sub-REG.diskon);const gratis=total===0;
+const st=['Pilih Tiket','Data Peserta','Pembayaran','Selesai'];
+let body='';
+if(REG.step===1)body=`<div class="box"><h3>Tiket</h3>${a.tiket.map((x,i)=>{const s=Math.max(0,x.kuota-x.terjual-mineCount(a.id,x.nama));return `<label class="tk ${i===REG.ti?'on':''}" style="font-weight:400;color:var(--ink)"><span><input type="radio" name="ti" value="${i}" ${i===REG.ti?'checked':''} ${s===0?'disabled':''} style="width:auto;min-height:auto"> <b>${esc(x.nama)}</b><small>${s>0?`Sisa ${s}`:'Habis'}</small></span><span class="price">${rp(x.harga)}</span></label>`}).join('')}
+<div class="form"><label>Jumlah peserta<select id="rj">${[1,2,3,4,5].map(n=>`<option ${n===REG.jumlah?'selected':''}>${n}</option>`).join('')}</select></label>
+<label>Kode promo<div class="row" style="flex-wrap:nowrap"><input id="rpromo" value="${esc(REG.promo)}" placeholder="Coba: SDMHEBAT"><button class="b3" id="apply" type="button">Pakai</button></div></label></div>
+<button class="b1" id="next1">Lanjut ke data peserta</button></div>`;
+if(REG.step===2)body=`<form class="box" id="f2"><h3>Data peserta</h3><p class="note">Nama ditulis persis seperti yang ingin dicetak di sertifikat.</p><div class="form">
+<label class="full">Nama lengkap (untuk sertifikat)<input id="rnama" required value="${esc(REG.nama)}" autocomplete="name"></label>
+<label>Email<input id="remail" type="email" required value="${esc(REG.email)}" autocomplete="email"></label>
+<label>Nomor WhatsApp<input id="rwa" type="tel" required pattern="[0-9+ ]{9,16}" value="${esc(REG.wa)}" placeholder="08xxxxxxxxxx"></label>
+<label>Instansi / perusahaan<input id="rinst" required value="${esc(REG.instansi)}"></label>
+<label>Jabatan<input id="rjab" value="${esc(REG.jabatan)}"></label></div>
+<div class="row"><button type="button" class="b3" id="back">Kembali</button><button class="b1">${gratis?'Daftar sekarang':'Lanjut ke pembayaran'}</button></div></form>`;
+if(REG.step===3)body=`<div class="box"><h3>Pilih metode pembayaran</h3><div class="pay">${['VA BCA','VA Mandiri','VA BRI','QRIS','GoPay','OVO'].map(m=>`<button class="${REG.metode===m?'b1':'b3'}" data-m="${m}">${m}</button>`).join('')}</div>
+<div class="card" style="padding:16px;display:grid;gap:6px"><span class="note">${REG.metode==='QRIS'?'Kode QRIS':REG.metode.startsWith('VA')?'Nomor Virtual Account':'Nomor tagihan e-wallet'}</span><span class="va">${esc(REG.va)}</span><span class="note">Bayar sebelum <b>${esc(REG.batas)}</b>. Kuota Anda dikunci sampai batas itu.</span></div>
+<p class="note">Ini simulasi. Di versi produksi, nomor ini dibuat payment gateway dan status berubah otomatis saat dana masuk.</p>
+<div class="row"><button class="b3" id="later">Bayar nanti</button><button class="b2" id="paid">Simulasikan pembayaran berhasil</button></div></div>`;
+if(REG.step===4){const r=S.mine.find(x=>x.kode===REG.kode);body=`<div class="box"><span class="pill g" style="justify-self:start">Pendaftaran berhasil</span><h2>Sampai jumpa di acara!</h2><p>E-tiket sudah tersimpan di <a href="#akun">Tiket &amp; Sertifikat</a>. Salinannya juga dikirim ke email dan WhatsApp Anda (simulasi).</p>${r?ticketHtml(r,a):''}<div class="row"><a class="btn b1" href="#akun">Lihat semua tiket</a><a class="btn b3" href="#acara">Cari acara lain</a></div></div>`}
+return `<div class="wrap" style="padding:28px 20px;max-width:900px"><a href="#a-${esc(a.id)}">← ${esc(a.judul)}</a>
+<div class="stepper">${st.map((x,i)=>`<span class="${i+1<REG.step?'done':i+1===REG.step?'on':''}">${i+1}. ${x}</span>`).join('')}</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${body}
+${REG.step<4?`<div class="box"><div class="row between"><span>${esc(t.nama)} × ${REG.jumlah}</span><span>${rp(sub)}</span></div>${REG.diskon?`<div class="row between"><span>Diskon promo</span><span>− ${rp(REG.diskon)}</span></div>`:''}<div class="row between"><b>Total</b><span class="price">${rp(total)}</span></div></div>`:''}</div></div>`};
+
+const ticketHtml=(r,a)=>`<div class="ticket"><div style="display:grid;gap:6px"><span class="pill ${r.status==='Lunas'?'g':r.status==='Menunggu Pembayaran'?'o':'n'}" style="justify-self:start">${esc(r.status)}${r.checkin?' · Sudah check-in':''}</span><h3>${esc(a?.judul||'Acara')}</h3><span class="meta">${a?esc(tgl(a.tanggal))+' · '+esc(a.jam)+' '+esc(a.zona):''}<br>${a?esc(a.tempat):''}</span><span>Atas nama <b>${esc(r.nama)}</b> · ${esc(r.tiket)} × ${r.jumlah}</span><span class="mono">Kode tiket: <b>${esc(r.tiketKode)}</b></span><span class="note mono">Pendaftaran ${esc(r.kode)}</span></div><div class="qr" data-qr="${esc(r.tiketKode)}"></div></div>`;
+const drawQr=()=>document.querySelectorAll('[data-qr]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;if(window.QRCode){new QRCode(el,{text:'SDMN|'+el.dataset.qr,width:160,height:160,correctLevel:QRCode.CorrectLevel.M})}else{el.innerHTML=`<span class="mono" style="color:#000">${esc(el.dataset.qr)}</span>`}});
+
+let AT='aktif';
+V.akun=()=>{const items=[...S.mine].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));const aktif=items.filter(r=>['Lunas','Menunggu Pembayaran'].includes(r.status)&&!lewat(byId(r.acaraId)||{tanggal:'9999'}));const sel=items.filter(r=>r.status==='Lunas'&&lewat(byId(r.acaraId)||{tanggal:'9999'}));const bat=items.filter(r=>['Dibatalkan','Kedaluwarsa','Refund'].includes(r.status));const serts=items.filter(r=>r.sertifikat);
+const jp=items.filter(r=>r.checkin).reduce((s,r)=>s+(byId(r.acaraId)?.jp||0),0);
+const list=AT==='aktif'?aktif:AT==='selesai'?sel:AT==='batal'?bat:serts;
+const h=new Date().getHours(),sapa=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
+const next=aktif.filter(r=>r.status==='Lunas').map(r=>byId(r.acaraId)).filter(Boolean).sort((a,b)=>a.tanggal.localeCompare(b.tanggal))[0];
+return `<div class="wrap" style="padding:28px 20px"><h2>${sapa}${items[0]?', '+esc(items[0].nama.split(' ')[0]):''}</h2><p class="note" style="margin:4px 0 20px">Semua tiket dan sertifikat Anda ada di sini.</p>
+<div class="kpis"><div class="kpi"><b>${items.filter(r=>r.status==='Lunas').length}</b><span>acara diikuti</span></div><div class="kpi"><b>${jp}</b><span>jam pelajaran tercatat</span></div><div class="kpi"><b>${serts.length}</b><span>sertifikat</span></div><div class="kpi"><b style="font-size:18px">${next?esc(tglPendek(next.tanggal)):'–'}</b><span>${next?'acara berikutnya: '+esc(next.judul.slice(0,40)):'belum ada acara mendatang'}</span></div></div>
+<div class="tabs">${[['aktif','Mendatang',aktif.length],['selesai','Selesai',sel.length],['sert','Sertifikat',serts.length],['batal','Dibatalkan',bat.length]].map(([k,l,n])=>`<button class="${AT===k?'on':''}" data-tab="${k}">${l} (${n})</button>`).join('')}</div>
+<div style="display:grid;gap:16px">${list.length?list.map(r=>{const a=byId(r.acaraId);if(AT==='sert')return certHtml(r.sertifikat);return `<div style="display:grid;gap:8px">${ticketHtml(r,a)}<div class="row">${r.status==='Menunggu Pembayaran'?`<button class="b2" data-pay="${esc(r.kode)}">Lanjutkan pembayaran</button>`:''}${['Lunas','Menunggu Pembayaran'].includes(r.status)&&a&&!lewat(a)&&!r.checkin?`<button class="bd" data-cancel="${esc(r.kode)}">Batalkan</button>`:''}${r.sertifikat?`<button class="b3" data-tab="sert">Lihat sertifikat</button>`:''}</div></div>`}).join(''):`<div class="empty card"><h3>${AT==='sert'?'Belum ada sertifikat':'Belum ada tiket di sini'}</h3><p>${AT==='sert'?'Sertifikat terbit setelah Anda hadir dan penyelenggara menerbitkannya.':'Temukan pelatihan yang cocok untuk Anda.'}</p><a class="btn b1" href="#acara" style="margin-top:12px">Jelajahi acara</a></div>`}</div>
+</div>`};
+
+const certHtml=c=>c?`<div class="cert"><span style="font-weight:600;letter-spacing:2px;font-size:13px">SERTIFIKAT</span><h2>${c.jenis==='Webinar'||c.jenis==='Seminar'?'Peserta':'Kelulusan Pelatihan'}</h2><span>Diberikan kepada</span><span class="nm">${esc(c.nama)}</span><span>atas partisipasinya dalam ${esc((c.jenis||'').toLowerCase())}</span><b style="font-size:18px">${esc(c.judul)}</b><span>diselenggarakan oleh ${esc(c.penyelenggara)} pada ${esc(tgl(c.tanggal))}${c.jp?` (${c.jp} jam pelajaran)`:''}</span>
+<div class="row between" style="margin-top:12px;align-items:end"><span style="text-align:left;font-size:13px">Nomor: <b class="mono">${esc(c.nomor)}</b><br>Verifikasi di menu “Cek Sertifikat” SDM Nusantara</span><div class="qr" style="width:110px;height:110px;padding:6px" data-qr="${esc(c.nomor)}"></div></div></div>`:'';
+
+V.verifikasi=()=>`<div class="wrap" style="padding:28px 20px;max-width:760px"><h2>Cek keaslian sertifikat</h2><p class="note" style="margin:6px 0 18px">Masukkan nomor sertifikat, mis. CERT/SDM/2026/00001. Perusahaan dan instansi bisa memakai halaman ini untuk memeriksa sertifikat pelamar.</p>
+<form class="row" id="vf" style="flex-wrap:nowrap"><input id="vno" placeholder="CERT/SDM/2026/00001" class="mono"><button class="b1">Periksa</button></form><div id="vres" style="margin-top:20px"></div></div>`;
+
+let PT='ringkas';
+V.panel=()=>{if(!S.admin)return `<div class="wrap" style="padding:28px 20px;max-width:760px"><div class="box"><h2>Panel Penyelenggara</h2><p>Panel ini hanya untuk penyelenggara yang sudah diberi akses pengelola oleh admin SDM Nusantara.</p><p class="note">Ingin mempublikasikan acara? Hubungi admin platform untuk verifikasi lembaga Anda (NIB/akta dan contoh sertifikat). Setelah terverifikasi, akun Anda mendapat akses ke panel ini.</p><a class="btn b1" href="#acara">Kembali ke daftar acara</a></div></div>`;
+return `<div class="wrap" style="padding:28px 20px"><div class="sh"><div><h2>Panel Penyelenggara &amp; Admin</h2><p>Kelola acara, pendaftar, check-in, dan sertifikat.</p></div><button class="b2" data-ptab="buat">+ Buat acara</button></div>
+<div class="tabs">${[['ringkas','Ikhtisar'],['pendaftar','Pendaftar'],['checkin','Check-in'],['sert','Sertifikat'],['acara','Acara Saya'],['buat','Buat Acara']].map(([k,l])=>`<button class="${PT===k?'on':''}" data-ptab="${k}">${l}</button>`).join('')}</div><div id="pbody"><div class="empty">Memuat data pendaftar…</div></div></div>`};
+
+const flatRegs=()=>Object.entries(S.allRegs||{}).flatMap(([uid,items])=>items.map(r=>({...r,uid})));
+const pbody=()=>{const el=$('#pbody');if(!el)return;const regs=flatRegs();const lunas=regs.filter(r=>r.status==='Lunas');
+if(PT==='ringkas'){const pend=lunas.reduce((s,r)=>s+r.total,0),hadir=lunas.filter(r=>r.checkin).length;const per={};regs.forEach(r=>per[r.acaraId]=(per[r.acaraId]||0)+1);const top=Object.entries(per).sort((a,b)=>b[1]-a[1]);const mx=top[0]?.[1]||1;
+el.innerHTML=`<div class="kpis"><div class="kpi"><b>${regs.length}</b><span>pendaftaran masuk</span></div><div class="kpi"><b>${lunas.length}</b><span>lunas</span></div><div class="kpi"><b style="font-size:22px">${rp(pend)}</b><span>pendapatan (sebelum fee 5%)</span></div><div class="kpi"><b>${lunas.length?Math.round(hadir/lunas.length*100):0}%</b><span>tingkat kehadiran</span></div><div class="kpi"><b style="color:${regs.some(r=>r.status==='Menunggu Pembayaran')?'var(--acc)':'inherit'}">${regs.filter(r=>r.status==='Menunggu Pembayaran').length}</b><span>menunggu pembayaran</span></div></div>
+<div class="box"><h3>Pendaftaran per acara</h3>${top.length?`<div class="prov">${top.map(([id,n])=>`<div class="bar" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) 40px"><span>${esc(byId(id)?.judul||id)}</span><div><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join('')}</div>`:'<p class="note">Belum ada pendaftaran lewat platform. Pendaftaran baru akan muncul di sini.</p>'}</div>`}
+if(PT==='pendaftar'){el.innerHTML=`<div class="box"><div class="row between"><h3>Semua pendaftar</h3><button class="b3" id="csv">Salin sebagai CSV</button></div>${regs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Kode</th><th>Nama</th><th>Instansi</th><th>Acara</th><th>Tiket</th><th>Total</th><th>Status</th><th>Check-in</th></tr></thead><tbody>${regs.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(r=>`<tr><td class="mono">${esc(r.kode)}</td><td>${esc(r.nama)}<br><span class="note">${esc(r.email)} · ${esc(r.wa)}</span></td><td>${esc(r.instansi)}</td><td>${esc(byId(r.acaraId)?.judul||r.acaraId)}</td><td>${esc(r.tiket)} × ${r.jumlah}</td><td>${rp(r.total)}</td><td><span class="pill ${r.status==='Lunas'?'g':r.status==='Menunggu Pembayaran'?'o':'n'}">${esc(r.status)}</span></td><td>${r.checkin?'✓ '+esc(new Date(r.checkin).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Belum ada pendaftar.</p>'}</div>`}
+if(PT==='checkin'){el.innerHTML=`<div class="box" style="max-width:640px"><h3>Check-in peserta</h3><p class="note">Ketik atau tempel kode tiket dari e-tiket peserta (mis. TKT-AB12CD). Petugas juga bisa memindai QR dengan aplikasi pemindai di HP lalu menempelkan hasilnya.</p><form class="row" id="cif" style="flex-wrap:nowrap"><input id="cik" class="mono" placeholder="TKT-XXXXXX" autocomplete="off"><button class="b1">Check-in</button></form><div id="cires"></div><p class="note">${lunas.filter(r=>r.checkin).length} dari ${lunas.length} peserta lunas sudah check-in.</p></div>`}
+if(PT==='sert'){const per={};lunas.forEach(r=>{(per[r.acaraId]??=[]).push(r)});el.innerHTML=`<div class="box"><h3>Terbitkan sertifikat</h3><p class="note">Sertifikat diterbitkan untuk peserta yang sudah check-in. Nomor dibuat berurutan dan bisa dicek publik di menu Cek Sertifikat.</p>${Object.keys(per).length?`<table class="stack"><thead><tr><th>Acara</th><th>Hadir</th><th>Sudah terbit</th><th></th></tr></thead><tbody>${Object.entries(per).map(([id,rs])=>{const h=rs.filter(r=>r.checkin),s=rs.filter(r=>r.sertifikat);return `<tr><td>${esc(byId(id)?.judul||id)}</td><td>${h.length} / ${rs.length}</td><td>${s.length}</td><td><button class="b1" data-issue="${esc(id)}" ${h.length>s.length?'':'disabled'}>Terbitkan ${Math.max(0,h.length-s.length)} sertifikat</button></td></tr>`}).join('')}</tbody></table>`:'<p class="note">Belum ada peserta lunas.</p>'}</div>`}
+if(PT==='acara'){const mine=S.acaraDb;el.innerHTML=`<div class="box"><h3>Acara yang dibuat di panel</h3>${mine.length?`<table class="stack"><thead><tr><th>Judul</th><th>Tanggal</th><th>Format</th><th>Status</th><th></th></tr></thead><tbody>${mine.map(a=>`<tr><td><a href="#a-${esc(a.id)}">${esc(a.judul)}</a></td><td>${esc(tglPendek(a.tanggal))}</td><td>${esc(a.format)}</td><td><span class="pill ${a.status==='terbit'?'g':a.status==='draf'?'o':'r'}">${a.status==='terbit'?'Terbit':a.status==='draf'?'Draf':'Dibatalkan'}</span></td><td class="row">${a.status!=='terbit'&&a.status!=='batal'?`<button class="b1" data-pub="${esc(a.id)}">Terbitkan</button>`:''}${a.status==='terbit'?`<button class="bd" data-unpub="${esc(a.id)}">Batalkan acara</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Belum ada acara buatan Anda. Klik “Buat acara” untuk mulai.</p>'}<p class="note">${SAMPLE.length} acara contoh bawaan selalu tampil di katalog untuk demo.</p></div>`}
+if(PT==='buat'){el.innerHTML=`<form class="box" id="nf"><h3>Buat acara baru</h3><div class="form">
+<label class="full">Judul acara<input id="n_judul" required maxlength="120"></label>
+<label>Jenis<select id="n_jenis">${JENIS.map(j=>`<option>${j}</option>`).join('')}</select></label>
+<label>Kategori<select id="n_kat">${KAT.map(k=>`<option>${esc(k)}</option>`).join('')}</select></label>
+<label>Format<select id="n_format">${FORMAT.map(j=>`<option>${j}</option>`).join('')}</select></label>
+<label>Provinsi<select id="n_prov"><option>Nasional</option>${PROV.map(p=>`<option>${p}</option>`).join('')}</select></label>
+<label>Kota / platform<input id="n_kota" required placeholder="mis. Semarang atau Zoom Meeting"></label>
+<label>Tempat / alamat<input id="n_tempat" required></label>
+<label>Tanggal<input id="n_tgl" type="date" required min="${today()}"></label>
+<label>Jam<input id="n_jam" required placeholder="09.00–16.00"></label>
+<label>Zona waktu<select id="n_zona"><option>WIB</option><option>WITA</option><option>WIT</option></select></label>
+<label>Penyelenggara<input id="n_peny" required></label>
+<label>Nama tiket<input id="n_tnama" value="Reguler" required></label>
+<label>Harga (Rp, 0 = gratis)<input id="n_harga" type="number" min="0" step="1000" value="0" required></label>
+<label>Kuota<input id="n_kuota" type="number" min="1" value="100" required></label>
+<label>Jam pelajaran (JP)<input id="n_jp" type="number" min="0" value="4"></label>
+<label>Tingkat<select id="n_tingkat"><option>Dasar</option><option>Menengah</option><option>Lanjut</option></select></label>
+<label class="full">Deskripsi<textarea id="n_desk" required></textarea></label>
+<label class="full">Agenda (satu baris per sesi)<textarea id="n_agenda"></textarea></label>
+<label class="full">Pembicara (satu baris: Nama – Jabatan)<textarea id="n_spk"></textarea></label></div>
+<div class="row"><button type="submit" class="b3" data-as="draf">Simpan draf</button><button type="submit" class="b1" data-as="terbit">Terbitkan</button></div></form>`}
+};
+
+/* ---------- Router ---------- */
+const route=()=>{const h=(location.hash||'#beranda').slice(1);let html,r=h;
+if(h.startsWith('a-')){html=V.detail(h.slice(2));r='acara'}else if(h.startsWith('daftar-')){html=V.daftar(h.slice(7));r='acara'}else if(V[h]&&h!=='detail'&&h!=='daftar'){html=V[h]()}else if(h==='cara'){html=V.beranda();r='beranda'}else{html=V.beranda();r='beranda'}
+$('#app').innerHTML=html;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+if(h==='acara')renderList();if(h==='panel'&&S.admin)loadPanel();if(h==='cara')$('#cara')?.scrollIntoView();else if(!h.startsWith('daftar-'))scrollTo(0,0);
+countUp();drawQr()};
+const countUp=()=>document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=n.toLocaleString('id-ID');return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-(1-p)**3)).toLocaleString('id-ID');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const loadPanel=async()=>{try{S.allRegs=await store.loadAll();pbody()}catch(e){const el=$('#pbody');if(el)el.innerHTML='<div class="empty">Data pendaftar tidak bisa dimuat. Coba muat ulang halaman.</div>'}};
+addEventListener('hashchange',route);
+
+/* ---------- Aksi ---------- */
+const nowKode=()=>{const d=new Date();return `SDM-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${rnd(4,'0123456789')}`};
+const fmtBatas=()=>{const d=new Date(Date.now()+24*3600e3);return d.toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
+const genVa=m=>m==='QRIS'?'QRIS-'+rnd(10,'0123456789'):m.startsWith('VA')?({'VA BCA':'3901','VA Mandiri':'8908','VA BRI':'1288'}[m])+rnd(12,'0123456789'):'0812'+rnd(8,'0123456789');
+const PROMO={SDMHEBAT:0.1,NUSANTARA20:0.2};
+
+const saveReg=async(rec)=>{const items=[...S.mine.filter(x=>x.kode!==rec.kode),rec];try{await store.saveMine(items);return true}catch(e){toast('Gagal menyimpan. Periksa koneksi lalu coba lagi.',1);return false}};
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-i],.cat,[data-prov],#goDaftar');if(!t)return;
+if(t.dataset.kat){F.kat=t.dataset.kat;location.hash='acara';return}
+if(t.dataset.prov){F.prov=t.dataset.prov;location.hash='acara';return}
+if(t.dataset.f!==undefined){F[t.dataset.f]=t.dataset.v;location.hash==='#acara'?(route()):(location.hash='acara');return}
+if(t.id==='freset'){Object.assign(F,{q:'',prov:'',kat:'',jenis:'',format:'',harga:'',lalu:false});route();return}
+if(t.classList.contains('tk')&&t.dataset.i!==undefined){document.querySelectorAll('#tks .tk').forEach(x=>x.classList.toggle('on',x===t));try{sessionStorage.setItem('sdmn-ti',t.dataset.i)}catch(_){}REG=null;return}
+if(t.id==='goDaftar'){REG=null}
+if(t.id==='share'){const a=byId(location.hash.slice(3));if(!a)return;const txt=`${a.judul}\n${tgl(a.tanggal)}, ${a.jam} ${a.zona}\n${a.format==='Daring'?'Daring':a.kota+', '+a.prov}\nPenyelenggara: ${a.penyelenggara}\nDaftar di SDM Nusantara`;try{await navigator.clipboard.writeText(txt);toast('Info acara disalin. Tempel di WhatsApp untuk membagikan.')}catch(_){toast('Peramban menolak menyalin otomatis.',1)}return}
+if(t.id==='waitlist'){toast('Anda masuk daftar tunggu. Kami kabari bila ada kursi kosong.');t.disabled=true;return}
+if(t.id==='apply'){const a=byId(REG.acaraId),tk=a.tiket[REG.ti];const c=$('#rpromo').value.trim().toUpperCase();REG.promo=c;REG.jumlah=+$('#rj').value;if(PROMO[c]&&tk.harga>0){REG.diskon=Math.round(tk.harga*REG.jumlah*PROMO[c]);toast(`Kode ${c} dipakai: diskon ${PROMO[c]*100}%.`)}else{REG.diskon=0;toast(tk.harga===0?'Tiket gratis tidak memakai kode promo.':'Kode promo tidak berlaku.',1)}route();return}
+if(t.id==='next1'){const a=byId(REG.acaraId);const ti=+(document.querySelector('input[name=ti]:checked')?.value??REG.ti);const tk=a.tiket[ti];const j=+$('#rj').value;const s=tk.kuota-tk.terjual-mineCount(a.id,tk.nama);if(s<j){toast(`Sisa kuota ${tk.nama} hanya ${Math.max(0,s)}.`,1);return}if(ti!==REG.ti||j!==REG.jumlah){REG.diskon=PROMO[REG.promo]&&tk.harga>0?Math.round(tk.harga*j*PROMO[REG.promo]):0}REG.ti=ti;REG.jumlah=j;REG.step=2;route();return}
+if(t.id==='back'){REG.step=1;route();return}
+if(t.dataset.m){REG.metode=t.dataset.m;REG.va=genVa(t.dataset.m);const r=S.mine.find(x=>x.kode===REG.kode);if(r){r.metode=REG.metode;r.va=REG.va;await saveReg({...r})}route();return}
+if(t.id==='later'){toast('Tagihan disimpan. Selesaikan sebelum batas waktu dari menu Tiket & Sertifikat.');location.hash='akun';return}
+if(t.id==='paid'){const r=S.mine.find(x=>x.kode===REG.kode);if(!r)return;t.disabled=true;if(await saveReg({...r,status:'Lunas',dibayar:Date.now()})){REG.step=4;toast('Pembayaran diterima. E-tiket dikirim ke email & WhatsApp (simulasi).');route()}else t.disabled=false;return}
+if(t.dataset.tab){AT=t.dataset.tab;route();return}
+if(t.dataset.pay){const r=S.mine.find(x=>x.kode===t.dataset.pay);if(!r)return;const a=byId(r.acaraId);REG={acaraId:r.acaraId,step:3,ti:Math.max(0,a.tiket.findIndex(x=>x.nama===r.tiket)),jumlah:r.jumlah,promo:'',diskon:r.diskon||0,nama:r.nama,email:r.email,wa:r.wa,instansi:r.instansi,jabatan:r.jabatan,metode:r.metode,va:r.va,batas:r.batas,kode:r.kode};location.hash='daftar-'+r.acaraId;return}
+if(t.dataset.cancel){const r=S.mine.find(x=>x.kode===t.dataset.cancel);const a=byId(r.acaraId);const hari=Math.round((new Date(a.tanggal)-new Date(today()))/864e5);const pct=r.status!=='Lunas'?0:hari>=7?100:hari>=3?50:0;
+$('#modal').innerHTML=`<div class="modal"><div class="box"><h3>Batalkan pendaftaran?</h3><p>${esc(a.judul)}</p><p>${r.status==='Lunas'?`Acara ${hari} hari lagi, jadi refund Anda <b>${pct}%</b> (${rp(Math.round(r.total*pct/100))}).`:'Tagihan yang belum dibayar akan dihapus.'}</p><div class="row"><button class="b3" id="mno">Tidak jadi</button><button class="bd" id="myes" data-k="${esc(r.kode)}" data-p="${pct}">Ya, batalkan</button></div></div></div>`;$('#myes').focus();return}
+if(t.id==='mno'){$('#modal').innerHTML='';return}
+if(t.id==='myes'){const r=S.mine.find(x=>x.kode===t.dataset.k);const pct=+t.dataset.p;if(await saveReg({...r,status:r.status==='Lunas'&&pct>0?'Refund':'Dibatalkan',refund:Math.round(r.total*pct/100)})){toast(pct>0?`Dibatalkan. Refund ${rp(Math.round(r.total*pct/100))} diproses (simulasi).`:'Pendaftaran dibatalkan.')}$('#modal').innerHTML='';route();return}
+if(t.dataset.ptab){PT=t.dataset.ptab;if(location.hash!=='#panel')location.hash='panel';else{document.querySelectorAll('[data-ptab]').forEach(b=>b.classList.toggle('on',b.dataset.ptab===PT&&b.parentElement.classList.contains('tabs')));pbody()}return}
+if(t.id==='csv'){const rows=[['kode','nama','email','wa','instansi','jabatan','acara','tiket','jumlah','total','status','checkin'],...flatRegs().map(r=>[r.kode,r.nama,r.email,r.wa,r.instansi,r.jabatan,byId(r.acaraId)?.judul||r.acaraId,r.tiket,r.jumlah,r.total,r.status,r.checkin?new Date(r.checkin).toISOString():''])];const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');try{await navigator.clipboard.writeText(csv);toast('CSV disalin. Tempel ke Excel atau Google Sheets.')}catch(_){toast('Peramban menolak menyalin otomatis.',1)}return}
+if(t.dataset.issue){t.disabled=true;const id=t.dataset.issue,a=byId(id);let all=await store.loadAll();let no=Object.values(all).flat().filter(r=>r.sertifikat).length;let n=0;
+for(const [uid,items] of Object.entries(all)){let ch=false;const nx=[];for(const r of items){if(r.acaraId===id&&r.status==='Lunas'&&r.checkin&&!r.sertifikat){no++;n++;const c={nomor:`CERT/SDM/${a.tanggal.slice(0,4)}/${String(no).padStart(5,'0')}`,nama:r.nama,judul:a.judul,jenis:a.jenis,penyelenggara:a.penyelenggara,tanggal:a.tanggal,jp:a.jp||0,terbit:Date.now()};try{await store.saveCert(c)}catch(_){toast('Gagal menyimpan sertifikat.',1);continue}nx.push({...r,sertifikat:c});ch=true}else nx.push(r)}if(ch)await store.saveRegs(uid,nx)}
+toast(`${n} sertifikat diterbitkan dan dikirim ke peserta (simulasi).`);S.allRegs=await store.loadAll();pbody();return}
+if(t.dataset.pub||t.dataset.unpub){const a=S.acaraDb.find(x=>x.id===(t.dataset.pub||t.dataset.unpub));try{await store.saveAcara({...a,status:t.dataset.pub?'terbit':'batal'});toast(t.dataset.pub?'Acara diterbitkan dan tampil di katalog.':'Acara dibatalkan. Peserta diberi tahu dan refund 100% diproses (simulasi).')}catch(_){toast('Gagal menyimpan.',1)}if(S.mode==='lokal')pbody();return}
+});
+
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id==='furut'){F.urut=t.value;renderList()}
+if(t.id==='fprov'){F.prov=t.value;renderList()}
+if(t.id==='fkat'){F.kat=t.value;renderList()}
+if(t.id==='flalu'){F.lalu=t.checked;renderList()}
+if(t.name==='ti'){REG.ti=+t.value;document.querySelectorAll('label.tk').forEach(l=>l.classList.toggle('on',l.contains(t)))}
+});
+let qt;document.addEventListener('input',e=>{if(e.target.id==='fq'){F.q=e.target.value;clearTimeout(qt);qt=setTimeout(renderList,200)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('tk')&&e.target.dataset.i!==undefined){e.preventDefault();e.target.click()}if(e.key==='Escape')$('#modal').innerHTML=''});
+
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+if(f.id==='cari'){F.q=$('#q').value.trim();F.prov=$('#qp').value;F.kat=$('#qk').value;location.hash='acara';return}
+if(f.id==='f2'){Object.assign(REG,{nama:$('#rnama').value.trim(),email:$('#remail').value.trim(),wa:$('#rwa').value.trim(),instansi:$('#rinst').value.trim(),jabatan:$('#rjab').value.trim()});if(REG.nama.length<3){toast('Nama terlalu pendek.',1);return}
+const a=byId(REG.acaraId),tk=a.tiket[REG.ti];const total=Math.max(0,tk.harga*REG.jumlah-REG.diskon);REG.kode=nowKode();REG.va=genVa(REG.metode);REG.batas=fmtBatas();
+const rec={kode:REG.kode,acaraId:a.id,tiket:tk.nama,jumlah:REG.jumlah,nama:REG.nama,email:REG.email,wa:REG.wa,instansi:REG.instansi,jabatan:REG.jabatan,diskon:REG.diskon,promo:REG.diskon?REG.promo:'',total,metode:total===0?'Gratis':REG.metode,va:REG.va,batas:REG.batas,status:total===0?'Lunas':'Menunggu Pembayaran',tiketKode:'TKT-'+rnd(6),checkin:null,sertifikat:null,createdAt:Date.now()};
+if(await saveReg(rec)){REG.step=total===0?4:3;if(total===0)toast('Pendaftaran berhasil. E-tiket dikirim ke email & WhatsApp (simulasi).');route()}return}
+if(f.id==='vf'){const no=$('#vno').value.trim().toUpperCase();const out=$('#vres');if(!no){out.innerHTML='';return}out.innerHTML='<p class="note">Memeriksa…</p>';let c=null;try{c=await store.getCert(no)}catch(_){}
+out.innerHTML=c?`<div class="box" style="border-color:var(--ok)"><span class="pill g" style="justify-self:start">✓ Sertifikat asli</span><p>Nomor <b class="mono">${esc(c.nomor)}</b> terdaftar atas nama <b>${esc(c.nama)}</b> untuk ${esc(c.judul)} oleh ${esc(c.penyelenggara)}, ${esc(tgl(c.tanggal))}.</p></div>${certHtml(c)}`:`<div class="box" style="border-color:var(--bad)"><span class="pill r" style="justify-self:start">Tidak ditemukan</span><p>Nomor ${esc(no)} tidak terdaftar di SDM Nusantara. Periksa kembali penulisannya, atau hubungi penyelenggara acara.</p></div>`;drawQr();return}
+if(f.id==='cif'){const k=$('#cik').value.trim().toUpperCase().replace(/^SDMN\|/,'');const out=$('#cires');let all;try{all=await store.loadAll()}catch(_){out.innerHTML='<p class="pill r">Gagal memuat data.</p>';return}
+let hit=null,uid=null;for(const [u,items] of Object.entries(all)){const r=items.find(x=>x.tiketKode===k);if(r){hit=r;uid=u;break}}
+const bad=m=>{out.innerHTML=`<div class="box" style="border-color:var(--bad);margin:12px 0"><b style="color:var(--bad)">✕ Ditolak</b><p>${m}</p></div>`};
+if(!hit)return bad('Kode tiket tidak dikenal. Pastikan peserta menunjukkan e-tiket dari SDM Nusantara.');
+if(hit.status!=='Lunas')return bad(`Tiket berstatus “${esc(hit.status)}”, belum bisa check-in.`);
+if(hit.checkin)return bad(`Tiket ini sudah dipakai check-in pada ${esc(new Date(hit.checkin).toLocaleString('id-ID'))}.`);
+const items=all[uid].map(x=>x.tiketKode===k?{...x,checkin:Date.now()}:x);try{await store.saveRegs(uid,items)}catch(_){return bad('Gagal menyimpan check-in. Coba lagi.')}
+out.innerHTML=`<div class="box" style="border-color:var(--ok);margin:12px 0"><b style="color:var(--ok)">✓ Check-in berhasil</b><p><b>${esc(hit.nama)}</b> · ${esc(hit.instansi)}<br>${esc(byId(hit.acaraId)?.judul||'')} · ${esc(hit.tiket)} × ${hit.jumlah}</p></div>`;$('#cik').value='';$('#cik').focus();S.allRegs=await store.loadAll();return}
+if(f.id==='nf'){const as=e.submitter?.dataset.as||'draf';const v=i=>$('#'+i).value.trim();const a={id:'e'+Date.now().toString(36)+rnd(3).toLowerCase(),judul:v('n_judul'),jenis:v('n_jenis'),kategori:v('n_kat'),format:v('n_format'),prov:v('n_prov'),kota:v('n_kota'),tempat:v('n_tempat'),tanggal:v('n_tgl'),jam:v('n_jam'),zona:v('n_zona'),penyelenggara:v('n_peny'),ver:true,jp:+v('n_jp')||0,tingkat:v('n_tingkat'),sert:true,tiket:[{nama:v('n_tnama'),harga:Math.max(0,+v('n_harga')||0),kuota:Math.max(1,+v('n_kuota')||1),terjual:0}],desk:v('n_desk'),agenda:v('n_agenda').split('\n').map(s=>s.trim()).filter(Boolean),pembicara:v('n_spk').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const [n,j]=s.split(/\s[–-]\s/);return [n,j||'']}),status:as,dibuat:Date.now()};
+if(!a.agenda.length)a.agenda=['Detail agenda menyusul'];try{await store.saveAcara(a);toast(as==='terbit'?'Acara diterbitkan dan langsung tampil di katalog.':'Draf tersimpan.');PT='acara';if(S.mode==='lokal')S.acaraDb=S.lokal.acara;route()}catch(_){toast('Gagal menyimpan acara.',1)}return}
+});
+
+/* ---------- Mulai ---------- */
+S.acaraDb=S.lokal.acara;
+const setWho=()=>{$('#who').textContent='';$('#navPanel').hidden=!S.admin};
+S.admin=true;setWho();route();
+(async()=>{try{const c=window.claude;if(!c?.use){setWho();return}
+const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+if(!db||!user){setWho();return}
+const id=await user.id();if(!id){setWho();return}
+S.db=db;S.user=user;S.uid=id;S.mode='db';S.admin=!!(await user.canEdit());
+const ms=await db.doc('pendaftaran/'+id).get();S.mine=ms.exists?(ms.data().items||[]):[];
+db.collection('acara').onSnapshot(q=>{S.acaraDb=q.docs.map(d=>d.data());const h=location.hash;if(h==='#beranda'||h==='#acara'||h===''||h.startsWith('#a-')||(h==='#panel'&&PT==='acara'))h==='#acara'?renderList():h==='#panel'?pbody():route()},()=>{});
+setWho();route()}catch(err){S.mode='lokal';S.admin=true;setWho()}})();
+}
+</script>
+</body>
+</html>

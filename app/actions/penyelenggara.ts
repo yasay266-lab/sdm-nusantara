@@ -238,3 +238,12 @@ export async function ajukanPencairan() {
   }
   redirect(pesan("/penyelenggara-panel/keuangan", "Pencairan diajukan dan akan ditransfer ke rekening Anda."));
 }
+
+export async function hapusDraf(acaraId: string) {
+  const { user, peny } = await wajibPenyelenggara();
+  const a = await db.acara.findUnique({ where: { id: acaraId }, include: { _count: { select: { pendaftaran: true } } } });
+  if (!a || a.penyelenggaraId !== peny.id || a.status !== "DRAF" || a._count.pendaftaran > 0) redirect("/penyelenggara-panel/acara");
+  await db.acara.delete({ where: { id: acaraId } });
+  await audit(user.id, "HAPUS_DRAF", acaraId, { judul: a.judul });
+  redirect(pesan("/penyelenggara-panel/acara", "Draf dihapus."));
+}
